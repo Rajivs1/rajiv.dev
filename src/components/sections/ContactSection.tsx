@@ -90,8 +90,8 @@ export function ContactSection() {
   return (
     <section id="contact" className="mx-auto max-w-5xl px-5 py-24 sm:px-8">
       <SectionHead
-        chapter="ch. 07"
-        tag="waiting for your message"
+        chapter="ch. 08"
+        tag="send a message"
         title={
           <>
             say <em className="italic text-[var(--accent)]">hello</em>

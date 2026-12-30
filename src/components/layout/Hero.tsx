@@ -86,7 +86,7 @@ export function Hero() {
         transition={{ delay: 0.7 }}
       >
         <a
-          href="#projects"
+          href="#work"
           className="rounded-full bg-gradient-to-r from-[#7c3aed] to-[#ff7eb3] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8a5cf6]/25 transition hover:-translate-y-0.5 hover:brightness-110"
         >
           peek inside

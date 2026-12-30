@@ -5,6 +5,7 @@ import { Marquee } from './components/layout/Marquee';
 import { Navbar } from './components/layout/Navbar';
 import { RoomCompanion } from './components/layout/RoomCompanion';
 import { AboutSection } from './components/sections/AboutSection';
+import { BusStopSection } from './components/sections/BusStopSection';
 import { CafeSection } from './components/sections/CafeSection';
 import { CloudLabSection } from './components/sections/CloudLabSection';
 import { ContactSection } from './components/sections/ContactSection';
@@ -61,6 +62,7 @@ export function App() {
         <PlaySection night={night} onScoreChime={() => playChime()} />
         <TravelSection />
         <EducationSection />
+        <BusStopSection />
         <ContactSection />
       </main>
 

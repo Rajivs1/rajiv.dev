@@ -11,8 +11,7 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { href: '#cafe', label: 'café' },
   { href: '#about', label: 'about' },
-  { href: '#work', label: 'experience' },
-  { href: '#projects', label: 'projects' },
+  { href: '#work', label: 'work' },
   { href: '#skills', label: 'skills' },
   { href: '#cloud-lab', label: 'cloud lab' },
   { href: '#play', label: 'play' },
