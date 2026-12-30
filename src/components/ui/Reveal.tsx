@@ -10,13 +10,15 @@ interface RevealProps {
 export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      initial={{ opacity: 0, y: 30, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.65,
+        duration: 0.6,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        type: 'spring',
+        stiffness: 140,
+        damping: 18,
       }}
       className={className}
     >

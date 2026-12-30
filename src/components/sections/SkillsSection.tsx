@@ -55,16 +55,23 @@ export function SkillsSection() {
       <AnimatePresence mode="wait">
         <motion.div
           key={selected}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.24 }}
           className="grid gap-5 md:grid-cols-2"
         >
-          {visible.map((cat) => (
-            <div key={cat.id} className="glass-card-ghibli p-6">
+          {visible.map((cat, idx) => (
+            <motion.div
+              key={cat.id}
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: idx * 0.05, type: 'spring', stiffness: 180, damping: 18 }}
+              whileHover={{ y: -5, scale: 1.01 }}
+              className="glass-card-ghibli group p-6"
+            >
               <div className="mb-2 flex items-center justify-between">
-                <h3 className="font-display text-2xl font-semibold text-[var(--ink)]">
+                <h3 className="font-display text-2xl font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                   {cat.title}
                 </h3>
                 <span className="font-mono text-xs text-[var(--accent)]">
@@ -76,15 +83,16 @@ export function SkillsSection() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {cat.items.map((item) => (
-                  <span
+                  <motion.span
                     key={item}
-                    className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-3 py-1 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)]"
+                    whileHover={{ scale: 1.08, y: -2 }}
+                    className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-3 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
                   >
                     {item}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </motion.div>
       </AnimatePresence>
