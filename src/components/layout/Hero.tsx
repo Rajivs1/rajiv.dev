@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
+import { Chai, Latte, Matcha } from '../art/Cups';
 
 function Letters({
   text,
@@ -104,9 +105,15 @@ export function Hero() {
         </a>
       </motion.div>
 
+      <div className="mt-8 flex items-center justify-center gap-4">
+        <Matcha size={92} />
+        <Latte size={92} />
+        <Chai size={92} />
+      </div>
+
       <a
         href="#about"
-        className="font-hand mt-14 text-2xl text-[var(--accent)] transition hover:opacity-80"
+        className="font-hand mt-8 text-2xl text-[var(--accent)] transition hover:opacity-80"
       >
         scroll down, the sky is shifting ↓
       </a>
