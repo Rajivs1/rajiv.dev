@@ -30,8 +30,8 @@ export const PROFILE_DATA: ProfileData = {
     "I'm a Computer Science graduate passionate about building scalable web applications and exploring modern cloud technologies. I enjoy solving real-world problems through software development, working with modern JavaScript technologies, and learning cloud infrastructure, Microsoft Azure, and enterprise IT solutions.",
   githubUsername: 'Rajivs1',
   githubUrl: 'https://github.com/Rajivs1',
-  linkedinPlaceholder: 'Configure LinkedIn URL',
-  emailPlaceholder: 'Configure Contact Email',
+  linkedinPlaceholder: 'https://www.linkedin.com/in/rajiv-ranjan-336539237',
+  emailPlaceholder: 'rajeev04632@gmail.com',
   resumePath: '/resume/Rajiv_Ranjan_Resume.pdf',
 };
 
