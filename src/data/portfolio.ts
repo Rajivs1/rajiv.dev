@@ -23,7 +23,7 @@ export const INTRO_DESK_CAMERA: CameraTarget = {
 
 export const PROFILE_DATA: ProfileData = {
   name: 'Rajiv Ranjan',
-  role: 'Full Stack Developer | Cloud & Infrastructure Enthusiast',
+  role: 'Full Stack Developer | Cloud & Infrastructure Engineer',
   education: 'B.Tech in Computer Science and Engineering',
   college: 'SDIET College, Faridabad',
   introduction:

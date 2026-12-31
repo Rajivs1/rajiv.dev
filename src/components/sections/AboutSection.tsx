@@ -62,10 +62,15 @@ export function AboutSection() {
               <Github className="h-4 w-4 text-[var(--accent)]" />
               <span>GitHub (@{PROFILE_DATA.githubUsername})</span>
             </a>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-4 py-2 text-xs font-medium text-[var(--ink-soft)]">
+            <a
+              href={PROFILE_DATA.linkedinPlaceholder}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-4 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)]"
+            >
               <Linkedin className="h-4 w-4 text-[var(--cyan)]" />
-              <span>{PROFILE_DATA.linkedinPlaceholder}</span>
-            </span>
+              <span>LinkedIn</span>
+            </a>
             <a
               href={PROFILE_DATA.resumePath}
               download="Rajiv_Ranjan_Resume.pdf"

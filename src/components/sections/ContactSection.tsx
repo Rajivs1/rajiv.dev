@@ -51,14 +51,9 @@ export function ContactSection() {
       return;
     }
 
-    const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
-    if (!endpoint) {
-      setStatus('error');
-      setFeedback(
-        'Contact form endpoint is not configured yet (set VITE_CONTACT_ENDPOINT in .env to enable live delivery).'
-      );
-      return;
-    }
+    const endpoint =
+      (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ||
+      `https://formsubmit.co/ajax/${PROFILE_DATA.emailPlaceholder}`;
 
     setStatus('submitting');
     setFeedback('');
@@ -74,16 +69,33 @@ export function ContactSection() {
           name: form.name.trim(),
           email: form.email.trim(),
           subject: form.subject.trim(),
+          _subject: `[Portfolio] ${form.subject.trim()}`,
           message: form.message.trim(),
+          _template: 'table',
         }),
       });
-      if (!response.ok) throw new Error('Request failed');
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      if (!response.ok || data?.success === false || data?.success === 'false') {
+        throw new Error(
+          data?.message ||
+            'Form service rejected the request (note: FormSubmit requires a live domain like Vercel, not localhost).'
+        );
+      }
+
       setStatus('success');
       setFeedback('Message sent successfully. Thank you for reaching out!');
       setForm({ name: '', email: '', subject: '', message: '' });
-    } catch {
+    } catch (err) {
       setStatus('error');
-      setFeedback('Unable to deliver your message right now. Please try again later.');
+      setFeedback(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Unable to deliver your message right now. Please try again later.'
+      );
     }
   };
 
@@ -133,14 +145,22 @@ export function ContactSection() {
                 <Github className="h-4 w-4 text-[var(--accent)]" />
                 <span>@{PROFILE_DATA.githubUsername}</span>
               </a>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] px-3.5 py-2.5 text-[var(--ink-soft)]">
-                <Linkedin className="h-4 w-4 text-[var(--cyan)]" />
-                <span className="truncate">{PROFILE_DATA.linkedinPlaceholder}</span>
-              </div>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] px-3.5 py-2.5 text-[var(--ink-soft)]">
-                <Mail className="h-4 w-4 text-[var(--accent-2)]" />
+              <a
+                href={PROFILE_DATA.linkedinPlaceholder}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] px-3.5 py-2.5 font-semibold text-[var(--ink)] transition hover:border-[var(--accent)]"
+              >
+                <Linkedin className="h-4 w-4 shrink-0 text-[var(--cyan)]" />
+                <span className="truncate">LinkedIn Profile</span>
+              </a>
+              <a
+                href={`mailto:${PROFILE_DATA.emailPlaceholder}`}
+                className="flex items-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] px-3.5 py-2.5 font-semibold text-[var(--ink)] transition hover:border-[var(--accent)]"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[var(--accent-2)]" />
                 <span className="truncate">{PROFILE_DATA.emailPlaceholder}</span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -216,18 +236,33 @@ export function ContactSection() {
             {feedback && (
               <div
                 role="status"
-                className={`flex items-start gap-2 rounded-2xl border p-3 text-xs ${
+                className={`flex flex-col gap-2 rounded-2xl border p-3 text-xs ${
                   status === 'success'
                     ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                     : 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200'
                 }`}
               >
-                {status === 'success' ? (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                ) : (
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <div className="flex items-start gap-2">
+                  {status === 'success' ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  )}
+                  <span>{feedback}</span>
+                </div>
+                {status === 'error' && (
+                  <a
+                    href={`mailto:${PROFILE_DATA.emailPlaceholder}?subject=${encodeURIComponent(
+                      form.subject || 'Portfolio Inquiry'
+                    )}&body=${encodeURIComponent(
+                      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+                    )}`}
+                    className="ml-6 inline-flex w-fit items-center gap-1.5 rounded-full border border-current px-3 py-1 font-semibold transition hover:opacity-80"
+                  >
+                    <Mail className="h-3 w-3" />
+                    <span>Send via Email App instead</span>
+                  </a>
                 )}
-                <span>{feedback}</span>
               </div>
             )}
 

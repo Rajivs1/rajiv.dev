@@ -63,7 +63,7 @@ export function Hero() {
       >
         <span>full stack developer</span>
         <Sparkles className="h-3.5 w-3.5 text-[var(--accent-2)]" />
-        <span>cloud &amp; infrastructure enthusiast</span>
+        <span>cloud &amp; infrastructure engineer</span>
         <Sparkles className="h-3.5 w-3.5 text-[var(--cyan)]" />
         <span>b.tech cse</span>
       </motion.p>

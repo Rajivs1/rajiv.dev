@@ -5,7 +5,7 @@ export function Footer() {
         crafted with code, clouds &amp; curiosity · rajiv ranjan
       </p>
       <p className="mt-1 text-xs text-[var(--ink-soft)]">
-        Full Stack Developer | Cloud &amp; Infrastructure Enthusiast
+        Full Stack Developer | Cloud &amp; Infrastructure Engineer
       </p>
     </footer>
   );
