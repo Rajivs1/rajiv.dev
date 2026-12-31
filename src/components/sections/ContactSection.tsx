@@ -51,29 +51,46 @@ export function ContactSection() {
       return;
     }
 
-    const endpoint =
-      (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ||
-      `https://formsubmit.co/ajax/${PROFILE_DATA.emailPlaceholder}`;
+    const web3Key =
+      (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
+      'ced4ffc5-7dc1-479d-b93b-b39ce7f040cd';
+    const customEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT as
+      | string
+      | undefined;
 
     setStatus('submitting');
     setFeedback('');
 
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim(),
-          _subject: `[Portfolio] ${form.subject.trim()}`,
-          message: form.message.trim(),
-          _template: 'table',
-        }),
-      });
+      let response: Response;
+      if (customEndpoint) {
+        response = await fetch(customEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            subject: form.subject.trim(),
+            message: form.message.trim(),
+          }),
+        });
+      } else {
+        const formData = new FormData();
+        formData.append('access_key', web3Key);
+        formData.append('from_name', 'Rajiv Portfolio');
+        formData.append('name', form.name.trim());
+        formData.append('email', form.email.trim());
+        formData.append('subject', form.subject.trim());
+        formData.append('message', form.message.trim());
+
+        response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+      }
       const data = (await response.json().catch(() => null)) as {
         success?: boolean | string;
         message?: string;
@@ -81,13 +98,12 @@ export function ContactSection() {
 
       if (!response.ok || data?.success === false || data?.success === 'false') {
         throw new Error(
-          data?.message ||
-            'Form service rejected the request (note: FormSubmit requires a live domain like Vercel, not localhost).'
+          data?.message || 'Unable to deliver your message right now.'
         );
       }
 
       setStatus('success');
-      setFeedback('Message sent successfully. Thank you for reaching out!');
+      setFeedback('Message sent successfully! Thank you for reaching out.');
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       setStatus('error');
