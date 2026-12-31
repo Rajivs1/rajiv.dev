@@ -80,10 +80,11 @@ export function ContactSection() {
       } else {
         const formData = new FormData();
         formData.append('access_key', web3Key);
-        formData.append('from_name', 'Rajiv Portfolio');
+        formData.append('from_name', 'Rajiv Portfolio (rajiv.dev)');
         formData.append('name', form.name.trim());
         formData.append('email', form.email.trim());
-        formData.append('subject', form.subject.trim());
+        formData.append('replyto', form.email.trim());
+        formData.append('subject', `[rajiv.dev] ${form.subject.trim()}`);
         formData.append('message', form.message.trim());
 
         response = await fetch('https://api.web3forms.com/submit', {
