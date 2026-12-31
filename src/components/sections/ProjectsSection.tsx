@@ -21,17 +21,20 @@ export function ProjectsSection() {
         {PROJECTS_DATA.map((project, idx) => (
           <Reveal key={project.id} delay={idx * 0.06}>
             <motion.article
-              whileHover={{ y: -6, scale: 1.015 }}
+              whileHover={{ y: -8, scale: 1.02 }}
               whileTap={{ scale: 0.99 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-              className="glass-card-ghibli group flex h-full flex-col justify-between p-6"
+              transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+              className="glass-card-ghibli group relative flex h-full flex-col justify-between bg-gradient-to-br from-white/70 via-[#f4edff]/60 to-[#ffe9f3]/55 p-6 dark:from-[#211c48]/75 dark:via-[#2c2158]/65 dark:to-[#1a163a]/75"
             >
+              {/* Expanding top accent bar */}
+              <div className="absolute left-0 top-0 h-[3px] w-14 rounded-full bg-gradient-to-r from-[#8a5cf6] via-[#ff7eb3] to-[#38bdf8] transition-all duration-500 group-hover:w-full" />
+
               <div>
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)] transition-transform duration-300 group-hover:scale-110">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent)]/15 font-mono text-xs font-bold text-[var(--accent)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     0{idx + 1}
                   </span>
-                  <span className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-soft)] transition-colors group-hover:border-[var(--accent)]/40 group-hover:text-[var(--ink)]">
+                  <span className="rounded-full border border-[var(--glass-border)] bg-white/50 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-soft)] transition-colors group-hover:border-[var(--accent)]/40 group-hover:text-[var(--ink)] dark:bg-[#141132]/60">
                     {project.category}
                   </span>
                 </div>
@@ -56,12 +59,13 @@ export function ProjectsSection() {
               <div className="mt-5 border-t border-[var(--glass-border)] pt-4">
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {project.techStack.map((tech) => (
-                    <span
+                    <motion.span
                       key={tech}
-                      className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+                      whileHover={{ y: -2, scale: 1.06 }}
+                      className="rounded-full border border-[var(--glass-border)] bg-white/50 px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] dark:bg-[#141132]/60"
                     >
                       {tech}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-2 text-[11px] text-[var(--ink-soft)]">
